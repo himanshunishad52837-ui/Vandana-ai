@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY AI - VANDANA</title>
+<style>
+body {
+  background: linear-gradient(135deg,#240046,#9d4edd);
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 25px 12px;
+}
+h1 {color:#ffb4ed;}
+.avatar {font-size:90px;margin:30px;}
+input {
+  width:90%;padding:14px;
+  border:0;border-radius:20px;
+  box-sizing:border-box;
+}
+button {
+  padding:14px 22px;margin:10px;
+  border:0;border-radius:20px;
+  background:#ff4fc3;color:white;
+  font-size:17px;
+}
+#reply {margin-top:25px;}
+</style>
+</head>
+<body>
+<h1>MY AI ❤️</h1>
+<div class="avatar">🤖</div>
+<h2>Hello! मैं Vandana हूँ ❤️</h2>
+<p>आपकी Personal AI Assistant</p>
+
+<input id="msg" placeholder="मुझसे कुछ पूछिए">
+<br>
+<button onclick="send()">Send 💬</button>
+<button onclick="voice()">🎤 बोलें</button>
+<div id="reply"></div>
+
+<script>
+function send(){
+ let m=document.getElementById("msg").value;
+ if(!m.trim()) return;
+ document.getElementById("reply").innerText=
+ "Vandana: नमस्ते! आपने कहा: "+m;
+}
+function voice(){
+ let r=new (window.SpeechRecognition ||
+ window.webkitSpeechRecognition)();
+ r.lang="hi-IN";
+ r.onresult=e=>{
+ document.getElementById("msg").value=
+ e.results[0][0].transcript;
+ send();
+ };
+ r.start();
+}
+</script>
+</body>
+</html>
