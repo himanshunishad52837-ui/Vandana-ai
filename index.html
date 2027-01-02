@@ -1,60 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MY AI - VANDANA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANDANA AI</title>
 <style>
-body {
-  background: linear-gradient(135deg,#240046,#9d4edd);
-  color: white;
-  font-family: Arial;
-  text-align: center;
-  padding: 25px 12px;
+*{box-sizing:border-box}
+body{
+ margin:0;background:linear-gradient(145deg,#050824,#17105b,#02051c);
+ color:white;font-family:Arial;text-align:center;
+ min-height:100vh;padding:20px;
 }
-h1 {color:#ffb4ed;}
-.avatar {font-size:90px;margin:30px;}
-input {
-  width:90%;padding:14px;
-  border:0;border-radius:20px;
-  box-sizing:border-box;
+h1{color:#00eaff;font-size:30px}
+.sub{color:#aaa}
+.avatar{
+ width:155px;height:155px;border-radius:50%;
+ margin:35px auto 20px;
+ background:radial-gradient(circle,#00dfff,#4430cc,#090a35);
+ border:5px solid #00dfff;
+ box-shadow:0 0 35px #00cfff;
+ display:grid;place-items:center;font-size:65px;
 }
-button {
-  padding:14px 22px;margin:10px;
-  border:0;border-radius:20px;
-  background:#ff4fc3;color:white;
-  font-size:17px;
+h2{color:#a9cfff}
+.card{
+ background:#10163c;border:1px solid #326bff;
+ border-radius:18px;padding:16px;margin:15px 0;
 }
-#reply {margin-top:25px;}
+button{
+ background:linear-gradient(90deg,#087dff,#8c30ff);
+ color:white;border:0;border-radius:25px;
+ padding:14px 20px;margin:7px;font-size:16px;
+}
+input{
+ width:100%;padding:16px;border-radius:14px;
+ border:1px solid #00dfff;background:#080e2a;
+ color:white;font-size:16px;
+}
+#reply{min-height:50px;line-height:1.6}
+.mic{font-size:25px;width:85px;height:85px;border-radius:50%}
 </style>
 </head>
 <body>
-<h1>MY AI ❤️</h1>
-<div class="avatar">🤖</div>
-<h2>Hello! मैं Vandana हूँ ❤️</h2>
-<p>आपकी Personal AI Assistant</p>
 
-<input id="msg" placeholder="मुझसे कुछ पूछिए">
-<br>
-<button onclick="send()">Send 💬</button>
-<button onclick="voice()">🎤 बोलें</button>
+<h1>VANDANA AI</h1>
+<div class="sub">YOUR PERSONAL AI ASSISTANT</div>
+
+<div class="avatar">🤖</div>
+
+<h2>नमस्ते सर! 🙏</h2>
+<p>मैं वंदना हूँ। आपकी क्या मदद करूँ?</p>
+
+<div class="card">
+<h3>🎙️ ओ वंदना!</h3>
+<button class="mic" onclick="voice()">🎤</button>
+<p>बोलकर बात करने के लिए दबाएँ</p>
+</div>
+
+<div class="card">
+<h3>💬 मुझसे बात करें</h3>
+<input id="msg" placeholder="सर, यहाँ लिखें...">
+<button onclick="send()">भेजें ➤</button>
 <div id="reply"></div>
+</div>
+
+<div class="card">
+<h3>⚙️ मेरी सुविधाएँ</h3>
+<p>🌐 Online Mode</p>
+<p>📴 Basic Offline Commands</p>
+<p>🔊 Voice Assistant</p>
+<p>📱 Mobile Assistant</p>
+</div>
 
 <script>
 function send(){
- let m=document.getElementById("msg").value;
- if(!m.trim()) return;
- document.getElementById("reply").innerText=
- "Vandana: नमस्ते! आपने कहा: "+m;
+ let m=document.getElementById("msg").value.trim();
+ if(!m)return;
+ let answer="";
+ if(m.includes("समय")){
+ answer="सर, अभी समय "+new Date().toLocaleTimeString("hi-IN");
+ }else if(m.includes("तारीख")){
+ answer="आज की तारीख "+new Date().toLocaleDateString("hi-IN");
+ }else if(m.toLowerCase().includes("hello")||m.includes("नमस्ते")){
+ answer="नमस्ते सर! मैं वंदना हूँ। बताइए क्या मदद करूँ?";
+ }else{
+ answer="सर, आपका संदेश मिला। पूरी AI बातचीत के लिए Online AI सेवा जोड़नी होगी।";
+ }
+ document.getElementById("reply").innerText=answer;
+ if("speechSynthesis" in window){
+ let s=new SpeechSynthesisUtterance(answer);
+ s.lang="hi-IN";
+ speechSynthesis.speak(s);
+ }
 }
 function voice(){
- let r=new (window.SpeechRecognition ||
- window.webkitSpeechRecognition)();
+ let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){alert("सर, इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।");return;}
+ let r=new R();
  r.lang="hi-IN";
  r.onresult=e=>{
- document.getElementById("msg").value=
- e.results[0][0].transcript;
+ document.getElementById("msg").value=e.results[0][0].transcript;
  send();
  };
  r.start();
