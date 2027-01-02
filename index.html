@@ -70,58 +70,22 @@ input{
 <p>🔊 Voice Assistant</p>
 <p>📱 Mobile Assistant</p>
 </div>
-
-<script>
 function send(){
- let m=document.getElementById("msg").value.trim();
- if(!m)return;
- smartReply(m);
- if(m.includes("समय")){
- answer="सर, अभी समय "+new Date().toLocaleTimeString("hi-IN");
- }else if(m.includes("तारीख")){
- answer="आज की तारीख "+new Date().toLocaleDateString("hi-IN");
- }else if(m.toLowerCase().includes("hello")||m.includes("नमस्ते")){
- answer="नमस्ते सर! मैं वंदना हूँ। बताइए क्या मदद करूँ?";
- }else{
- answer="सर, आपका संदेश मिला। पूरी AI बातचीत के लिए Online AI सेवा जोड़नी होगी।";
- }
- document.getElementById("reply").innerText=answer;
- if("speechSynthesis" in window){
- let s=new SpeechSynthesisUtterance(answer);
- s.lang="hi-IN";
- speechSynthesis.speak(s);
- }
-}
-function voice(){
- let R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){alert("सर, इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है।");return;}
- let r=new R();
- r.lang="hi-IN";
- r.onresult=e=>{
- document.getElementById("msg").value=e.results[0][0].transcript;
- send();
- };
- r.start();
-}function smartReply(message) {
-  let m = message.toLowerCase();
+  const input = document.getElementById("msg");
+  const m = input.value.trim();
 
-  if (m.includes("नमस्ते") || m.includes("hello")) {
-    return "नमस्ते सर! मैं वंदना हूँ। बताइए आपकी क्या मदद करूँ?";
-  }
-  if (m.includes("कैसी हो")) {
-    return "मैं बिल्कुल तैयार हूँ सर! आप बताइए कैसे हैं?";
-  }
-  if (m.includes("नाम")) {
-    return "मेरा नाम VANDANA AI है सर।";
-  }
-  if (m.includes("समय")) {
-    return "सर, अभी समय " + new Date().toLocaleTimeString("hi-IN");
-  }
-  if (m.includes("तारीख")) {
-    return "आज की तारीख " + new Date().toLocaleDateString("hi-IN");
-  }
+  if(!m) return;
 
-  return "जी सर! मैं आपकी बात समझने की कोशिश कर रही हूँ।";
+  const answer = smartReply(m);
+
+  document.getElementById("reply").innerText = answer;
+
+  if ("speechSynthesis" in window) {
+    const s = new SpeechSynthesisUtterance(answer);
+    s.lang = "hi-IN";
+    speechSynthesis.cancel();
+    speechSynthesis.speak(s);
+  }
 }
 </script>
 </body>
