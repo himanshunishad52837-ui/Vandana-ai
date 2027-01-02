@@ -86,6 +86,30 @@ function send(){
     speechSynthesis.cancel();
     speechSynthesis.speak(s);
   }
+}function smartReply(message) {
+  let m = message.toLowerCase();
+
+  if (m.includes("नमस्ते") || m.includes("hello")) {
+    return "नमस्ते सर! मैं वंदना हूँ। बताइए आपकी क्या मदद करूँ?";
+  }
+
+  if (m.includes("कैसी हो")) {
+    return "मैं बिल्कुल तैयार हूँ सर!";
+  }
+
+  if (m.includes("नाम")) {
+    return "मेरा नाम VANDANA AI है सर।";
+  }
+
+  if (m.includes("समय")) {
+    return "सर, अभी समय " + new Date().toLocaleTimeString("hi-IN");
+  }
+
+  if (m.includes("तारीख")) {
+    return "आज की तारीख " + new Date().toLocaleDateString("hi-IN");
+  }
+
+  return "जी सर! मैं आपकी बात समझने की कोशिश कर रही हूँ।";
 }
 </script>
 </body>
