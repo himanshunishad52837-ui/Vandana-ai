@@ -75,7 +75,7 @@ input{
 function send(){
  let m=document.getElementById("msg").value.trim();
  if(!m)return;
- let answer="";
+ smartReply(m);
  if(m.includes("समय")){
  answer="सर, अभी समय "+new Date().toLocaleTimeString("hi-IN");
  }else if(m.includes("तारीख")){
@@ -102,6 +102,26 @@ function voice(){
  send();
  };
  r.start();
+}function smartReply(message) {
+  let m = message.toLowerCase();
+
+  if (m.includes("नमस्ते") || m.includes("hello")) {
+    return "नमस्ते सर! मैं वंदना हूँ। बताइए आपकी क्या मदद करूँ?";
+  }
+  if (m.includes("कैसी हो")) {
+    return "मैं बिल्कुल तैयार हूँ सर! आप बताइए कैसे हैं?";
+  }
+  if (m.includes("नाम")) {
+    return "मेरा नाम VANDANA AI है सर।";
+  }
+  if (m.includes("समय")) {
+    return "सर, अभी समय " + new Date().toLocaleTimeString("hi-IN");
+  }
+  if (m.includes("तारीख")) {
+    return "आज की तारीख " + new Date().toLocaleDateString("hi-IN");
+  }
+
+  return "जी सर! मैं आपकी बात समझने की कोशिश कर रही हूँ।";
 }
 </script>
 </body>
